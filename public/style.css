@@ -1,0 +1,11 @@
+/* Shared styles: design tokens, buttons, brand, focus, reduced motion */
+:root{--bg:#0b0907;--panel:#15110c;--ink:#f3e9d2;--muted:#b3a58a;--gold:#d9a93f;--gold2:#f2cf7a;--line:#3a2f1c;color-scheme:dark}
+*{box-sizing:border-box}
+:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+.brand{font:600 28px 'Cormorant Garamond',Georgia,serif;text-decoration:none;color:var(--gold2)}
+.btn{display:inline-block;border:0;cursor:pointer;font:600 16px Figtree,system-ui,sans-serif;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1a1204;text-decoration:none;text-align:center;border-radius:999px;padding:12px 26px;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(217,169,63,.35)}
+.btn.ghost{background:none;color:var(--gold2);border:1px solid var(--gold)}
+.btn.ghost:hover{background:rgba(217,169,63,.12)}
+.btn.sm{padding:8px 16px;font-size:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

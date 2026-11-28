@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#d9a93f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Haneef Perfumes">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="logo.jpg">
+<link rel="icon" href="logo.jpg">
+<meta name="description" content="Haneef Perfumes: artisanal alcohol-free attars, aged oud, bakhoor and perfume sprays. Order online or pay on delivery.">
+<title>Haneef Perfumes</title>
+<script>
+(function(){
+  /* Only plain strings are accepted, so a crafted link can never inject markup or odd types */
+  function clean(c){
+    if (!c || typeof c !== 'object') return null;
+    var o = {};
+    ['name','phone','alt','address'].forEach(function(k){ o[k] = typeof c[k] === 'string' ? c[k].trim().slice(0, k === 'address' ? 500 : 80) : ''; });
+    return o;
+  }
+  var c = null;
+  try { c = clean(JSON.parse(localStorage.getItem('hp_customer'))); } catch (e) {}
+  if (location.hash.indexOf('#c=') === 0) {            /* hand-off from login.html when storage is blocked */
+    if (!c) {
+      try {
+        c = clean(JSON.parse(decodeURIComponent(location.hash.slice(3))));
+        if (c) localStorage.setItem('hp_customer', JSON.stringify(c));
+      } catch (e) {}
+    }
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}   /* don't leave personal details in the URL */
+  }
+  window.HP = c || {};
+})();
+</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Figtree:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+:root{padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;color:var(--ink);font:400 16px/1.6 Figtree,system-ui,sans-serif;
+background:radial-gradient(900px 500px at 85% -5%,rgba(217,169,63,.14),transparent 60%),radial-gradient(700px 500px at -10% 40%,rgba(217,169,63,.07),transparent 60%),var(--bg);background-attachment:fixed}
+a{color:inherit}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:calc(14px + env(safe-area-inset-top,0px)) clamp(16px,5vw,56px) 14px;background:rgba(11,9,7,.45);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:background .3s,border-color .3s}
+.nav.scrolled{background:rgba(11,9,7,.92);border-color:var(--line)}
+.nav-left{display:flex;align-items:center;gap:12px}
+.nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;align-items:center}
+.nav ul a{text-decoration:none;color:var(--muted);position:relative;padding:4px 0;font-size:15px}
+.nav ul a::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:0;background:var(--gold2);transition:width .25s}
+.nav ul a:hover{color:var(--gold2)}
+.nav ul a:hover::after{width:100%}
+.nav-right{display:flex;align-items:center;gap:10px}
+.pill-btn{background:rgba(21,17,12,.9);border:1px solid var(--line);color:var(--gold2);border-radius:999px;padding:8px 14px;cursor:pointer;font:600 14px Figtree,sans-serif;display:inline-flex;align-items:center;gap:6px}
+.pill-btn:hover{border-color:var(--gold)}
+
+/* welcome strip */
+.welcome{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding:10px clamp(16px,5vw,56px);font-size:14px;color:var(--muted);border-bottom:1px solid var(--line);background:rgba(21,17,12,.7)}
+.welcome a{color:var(--gold2)}
+
+/* hero */
+.hero{position:relative;overflow:hidden;display:grid;grid-template-columns:1.1fr 1fr;grid-template-areas:"text logo";gap:clamp(24px,5vw,72px);align-items:center;padding:clamp(32px,6vw,76px) clamp(16px,5vw,56px) clamp(48px,7vw,92px)}
+.hero>*{position:relative;z-index:1}
+.hero>.smoke{position:absolute;inset:0;z-index:0;pointer-events:none}
+.hero>.rv{grid-area:text;align-self:center}
+.logo-wrap{grid-area:logo;align-self:center;position:relative;justify-self:center;width:min(100%,480px);aspect-ratio:1;animation:float 6s ease-in-out infinite}
+.eyebrow{display:flex;gap:10px;align-items:baseline;font:italic 500 clamp(26px,3.4vw,40px) 'Cormorant Garamond',Georgia,serif;color:var(--gold2);margin-bottom:12px;min-height:1.3em}
+#word{transition:opacity .35s,transform .35s;display:inline-block}
+#word.out{opacity:0;transform:translateY(8px)}
+.hero p{max-width:48ch;color:var(--muted);margin:0 0 28px;font-size:17px;text-transform:uppercase;letter-spacing:.06em}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.logo-wrap::before{content:"";position:absolute;inset:-8px;border-radius:50%;background:conic-gradient(from 0deg,var(--gold2),transparent 30%,var(--gold),transparent 70%,var(--gold2));animation:spin 10s linear infinite;filter:blur(1px)}
+.logo-wrap img{position:relative;width:100%;height:100%;border-radius:50%;display:block;box-shadow:0 0 90px rgba(217,169,63,.25);object-fit:cover}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes float{50%{transform:translateY(-12px)}}
+.smoke span{position:absolute;bottom:-60px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,rgba(243,233,210,.10),transparent 70%);filter:blur(18px);animation:rise 12s linear infinite;z-index:0}
+.smoke span:nth-child(1){left:8%;animation-delay:0s}.smoke span:nth-child(2){left:30%;animation-delay:3s;width:200px;height:200px}
+.smoke span:nth-child(3){left:55%;animation-delay:6s}.smoke span:nth-child(4){left:75%;animation-delay:2s;width:180px;height:180px}
+.smoke span:nth-child(5){left:90%;animation-delay:8s}
+@keyframes rise{0%{transform:translateY(0) scale(.7);opacity:0}15%{opacity:1}100%{transform:translateY(-620px) scale(1.6);opacity:0}}
+
+/* marquee */
+.marquee{overflow:hidden;border-block:1px solid var(--line);background:rgba(21,17,12,.7);padding:14px 0}
+.track{display:flex;gap:48px;width:max-content;animation:slide 28s linear infinite;font:italic 500 26px 'Cormorant Garamond',Georgia,serif;color:var(--gold)}
+.marquee:hover .track{animation-play-state:paused}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* sections */
+section{padding:clamp(44px,7vw,92px) clamp(16px,5vw,56px)}
+h2{font:500 clamp(32px,4.4vw,50px)/1.1 'Cormorant Garamond',Georgia,serif;margin:0 0 12px;background:linear-gradient(90deg,var(--gold2),#fff3cf,var(--gold),var(--gold2));background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 7s linear infinite}
+@keyframes shine{to{background-position:-250% 0}}
+.lead{color:var(--muted);max-width:60ch;margin:0 0 32px}
+
+/* Web Overview Dashboard */
+.dash-section{background:rgba(21,17,12,.55);border-bottom:1px solid var(--line)}
+.dash-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px;margin-bottom:24px}
+.stat-card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px;position:relative;overflow:hidden}
+.stat-card::after{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.stat-label{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.stat-val{font:600 34px 'Cormorant Garamond',Georgia,serif;color:var(--gold2);line-height:1.1}
+.stat-sub{font-size:13px;color:var(--muted);margin-top:6px}
+.dash-panels{display:grid;grid-template-columns:1.2fr 1fr;gap:20px}
+.dash-box{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px}
+.dash-box h3{font:600 24px 'Cormorant Garamond',Georgia,serif;color:var(--gold2);margin:0 0 10px}
+.bar-row{margin:12px 0}
+.bar-meta{display:flex;justify-content:space-between;font-size:14px;margin-bottom:5px}
+.bar-track{height:8px;background:#0b0907;border-radius:999px;overflow:hidden;border:1px solid var(--line)}
+.bar-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));border-radius:999px}
+.pillar-list{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.pillar-list li{padding:10px 12px;border-radius:8px;background:rgba(11,9,7,.65);border:1px solid var(--line);font-size:14px}
+.pillar-list strong{color:var(--gold2)}
+
+/* Interactive Scent Suggestion Finder */
+.sug-section{background:radial-gradient(600px 300px at 50% 0%,rgba(217,169,63,.09),transparent 70%)}
+.sug-box{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:26px}
+.sug-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:22px}
+.sug-field label{display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold2);margin-bottom:6px}
+.sug-field select{width:100%;padding:11px 14px;border-radius:8px;background:var(--bg);color:var(--ink);border:1px solid var(--line);font:inherit}
+.sug-results{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.sug-card{background:rgba(11,9,7,.85);border:1px solid var(--gold);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.sug-tag{display:inline-block;align-self:flex-start;font-size:11px;letter-spacing:.12em;text-transform:uppercase;background:rgba(217,169,63,.16);color:var(--gold2);padding:3px 10px;border-radius:999px}
+.sug-card h4{margin:0;font:600 24px 'Cormorant Garamond',Georgia,serif;color:var(--gold2)}
+.sug-card p{margin:0;font-size:14px;color:var(--muted);flex:1}
+
+/* Filter Tabs & Payment Bar */
+.toolbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;margin-bottom:28px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tab{background:var(--panel);border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:8px 18px;cursor:pointer;font:500 14px Figtree,sans-serif;transition:all .2s}
+.tab.active,.tab:hover{border-color:var(--gold);color:var(--gold2);background:rgba(217,169,63,.12)}
+.paymethod{min-width:0;border:1px solid var(--line);border-radius:10px;padding:10px 16px;margin:0;display:flex;flex-wrap:wrap;gap:8px 22px;background:var(--panel)}
+.paymethod legend{padding:0 8px;color:var(--gold2);font-size:13px}
+.paymethod label{display:flex;align-items:center;gap:8px;cursor:pointer;font-size:14px}
+.paymethod input{accent-color:var(--gold)}
+.paymethod small{color:var(--muted)}
+
+/* Product cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:24px}
+.cat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 14px 22px;display:flex;flex-direction:column;transition:transform .3s,border-color .3s,box-shadow .3s}
+.cat:hover{transform:translateY(-6px);border-color:var(--gold);box-shadow:0 18px 40px rgba(0,0,0,.5),0 0 30px rgba(217,169,63,.12)}
+.thumb{position:relative;height:195px;border-radius:8px;overflow:hidden;background:radial-gradient(circle at 50% 35%,#3a2a10,#15110c 75%);display:grid;place-items:center;margin-bottom:14px}
+.thumb .ph{width:64px;height:64px;color:var(--gold);opacity:.8}
+.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.cat:hover .thumb img{transform:scale(1.06)}
+.badge-cat{position:absolute;top:10px;left:10px;background:rgba(11,9,7,.85);border:1px solid var(--line);color:var(--gold2);font-size:11px;padding:3px 10px;border-radius:999px;text-transform:uppercase;letter-spacing:.08em}
+.cat h3{font:600 26px 'Cormorant Garamond',Georgia,serif;margin:0 0 4px;padding:0 10px}
+.notes{padding:0 10px;margin:0 0 8px;font-size:12px;color:var(--gold);letter-spacing:.04em}
+.cat p{margin:0 0 14px;color:var(--muted);padding:0 10px;flex:1;font-size:14px}
+.variants{display:flex;gap:6px;padding:0 10px;margin-bottom:12px}
+.vpill{flex:1;background:var(--bg);border:1px solid var(--line);color:var(--muted);border-radius:6px;padding:5px 4px;font:500 12px Figtree,sans-serif;cursor:pointer;text-align:center}
+.vpill.active{border-color:var(--gold);color:var(--gold2);background:rgba(217,169,63,.14)}
+.price{padding:0 10px;margin:0 0 12px;font-weight:600;color:var(--gold2);font-size:18px}
+.qty{display:flex;align-items:center;justify-content:center;gap:16px;margin:0 10px 12px}
+.qty button{width:34px;height:34px;border-radius:50%;border:1px solid var(--gold);background:none;color:var(--gold2);font-size:20px;line-height:1;cursor:pointer}
+.qty button:hover{background:rgba(217,169,63,.15)}
+.qty span{min-width:24px;text-align:center;font-weight:600;font-size:16px}
+.card-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 10px}
+.card-btns .btn{padding:10px 10px;font-size:14px;text-align:center}
+.fav{display:block;width:calc(100% - 20px);margin:0 10px 10px;padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer;font:500 14px Figtree,sans-serif}
+.fav[aria-pressed="true"]{border-color:var(--gold);color:var(--gold2)}
+
+/* Drawers (Favourites & Cart) */
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(400px,100%);z-index:75;background:var(--panel);border-left:1px solid var(--line);padding:calc(24px + env(safe-area-inset-top,0px)) 20px 24px;transform:translateX(100%);visibility:hidden;transition:transform .25s,visibility .25s;overflow-y:auto;display:flex;flex-direction:column}
+.drawer.open{transform:none;visibility:visible}
+.drawer h2{font-size:30px;margin:0 0 14px}
+.dclose{float:right;background:none;border:1px solid var(--line);color:var(--ink);border-radius:50%;width:36px;height:36px;cursor:pointer;font-size:20px}
+.drow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.drow small{color:var(--muted)}
+.drow button{background:none;border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:5px 12px;cursor:pointer;font-size:12px}
+.cart-foot{margin-top:auto;padding-top:16px;border-top:1px solid var(--line);display:grid;gap:10px}
+.empty{color:var(--muted);font-size:14px}
+
+/* features & contact */
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px}
+.f{border-left:2px solid var(--gold);padding:4px 0 4px 20px}
+.f h3{font:600 24px 'Cormorant Garamond',Georgia,serif;margin:0 0 6px;color:var(--gold2)}
+.f p{margin:0;color:var(--muted)}
+.contact{text-align:center;background:rgba(21,17,12,.75);border-top:1px solid var(--line)}
+.num{display:block;font:600 clamp(34px,6vw,58px) 'Cormorant Garamond',Georgia,serif;color:var(--gold2);text-decoration:none;margin:8px 0 24px}
+.contact .actions{justify-content:center}
+footer{padding:24px clamp(16px,5vw,56px);border-top:1px solid var(--line);color:var(--muted);font-size:14px;text-align:center}
+
+/* floating whatsapp */
+.fab{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:40;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:#25d366;color:#fff;box-shadow:0 8px 24px rgba(0,0,0,.5);text-decoration:none;animation:pulse 2.4s infinite}
+.fab svg{width:30px;height:30px}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.55),0 8px 24px rgba(0,0,0,.5)}70%{box-shadow:0 0 0 18px rgba(37,211,102,0),0 8px 24px rgba(0,0,0,.5)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0),0 8px 24px rgba(0,0,0,.5)}}
+
+/* reveal on scroll */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .65s,transform .65s}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:920px){
+ .nav ul{display:none}
+ .hero,.dash-panels{grid-template-columns:1fr}
+ .hero{grid-template-areas:"logo" "text"}
+ .logo-wrap{order:-1;width:min(74%,320px)}
+}
+@media (prefers-reduced-motion:reduce){
+ .rv{opacity:1;transform:none}
+}
+</style>
+<noscript><style>.rv{opacity:1;transform:none}</style></noscript>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="bottle" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round">
+    <rect x="26" y="4" width="12" height="9" rx="2"/><rect x="29" y="13" width="6" height="6"/>
+    <path d="M22 26c0-4 3-7 7-7h6c4 0 7 3 7 7v26c0 4-3 7-7 7h-6c-4 0-7-3-7-7z"/><path d="M22 38h20" opacity=".6"/>
+  </symbol>
+</svg>
+
+<header class="nav" id="nav">
+  <div class="nav-left">
+    <button type="button" class="sb-toggle" aria-label="Open pages sidebar">&#9776; Pages</button>
+    <a class="brand" href="#top">Haneef Perfumes</a>
+  </div>
+  <ul>
+    <li><a href="#dashboard">Dashboard</a></li>
+    <li><a href="#suggestions">Scent Finder</a></li>
+    <li><a href="#collections">Collections</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <button type="button" class="pill-btn a2hs-trigger" title="Add Icon to Home Screen">&#128242; Install</button>
+    <button type="button" class="pill-btn" id="favbtn">&#9829; <span id="favcount">0</span></button>
+    <button type="button" class="pill-btn" id="cartbtn">&#128722; Bag (<span id="cartcount">0</span>)</button>
+  </div>
+</header>
+
+<div class="welcome" id="welcome"></div>
+
+<!-- Favourites Drawer -->
+<aside class="drawer" id="favpanel" aria-label="Favourites">
+  <div>
+    <button class="dclose" id="favclose" aria-label="Close favourites">&times;</button>
+    <h2>Favourites</h2>
+    <div id="favlist"></div>
+  </div>
+</aside>
+
+<!-- Multi-Item Shopping Bag Drawer -->
+<aside class="drawer" id="cartpanel" aria-label="Shopping Bag">
+  <div>
+    <button class="dclose" id="cartclose" aria-label="Close bag">&times;</button>
+    <h2>Shopping Bag</h2>
+    <div id="cartlist"></div>
+  </div>
+  <div class="cart-foot" id="cartfoot"></div>
+</aside>
+
+<main id="top">
+  <div class="hero">
+    <div class="smoke" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+    <div class="rv">
+      <h1 class="sr">Haneef Perfumes</h1>
+      <div class="eyebrow"><span id="word">Attars</span></div>
+      <p>Haneef Perfumes brings you rich attars, aged oud and aromatic bakhoor crafted from natural ingredients.</p>
+      <div class="actions">
+        <a class="btn" href="#collections">Explore collections</a>
+        <a class="btn ghost" href="#suggestions">Find your scent</a>
+        <button type="button" class="btn ghost a2hs-trigger">Add to Home Screen</button>
+      </div>
+    </div>
+    <div class="logo-wrap">
+      <img src="logo.jpg" alt="Haneef Perfumes emblem">
+    </div>
+  </div>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="track" id="track"></div>
+  </div>
+
+  <!-- 1. WEBSITE & CATALOG DASHBOARD -->
+  <section class="dash-section" id="dashboard">
+    <div class="rv">
+      <h2>Store &amp; Fragrance Dashboard</h2>
+      <p class="lead">Live overview of Haneef Perfumes' catalog, fragrance families, customer saved items, and delivery readiness.</p>
+    </div>
+    <div class="dash-grid rv">
+      <div class="stat-card">
+        <div class="stat-label">Catalog Blends</div>
+        <div class="stat-val" id="statProducts">8</div>
+        <div class="stat-sub">Pure attars, aged oud, sprays &amp; bakhoor</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Starting Price</div>
+        <div class="stat-val" id="statMinPrice">&#8377;400</div>
+        <div class="stat-sub">Direct artisanal pricing, zero middlemen</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Alcohol-Free Purity</div>
+        <div class="stat-val">100%</div>
+        <div class="stat-sub">Traditional oil &amp; resin distillation</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Your Saved &amp; Bag</div>
+        <div class="stat-val"><span id="statFavs">0</span> / <span id="statBag">0</span></div>
+        <div class="stat-sub">Favourites saved &middot; Items in shopping bag</div>
+      </div>
+    </div>
+
+    <div class="dash-panels rv">
+      <div class="dash-box">
+        <h3>Fragrance Family Distribution</h3>
+        <div class="bar-row">
+          <div class="bar-meta"><span>Pure Attar Oils (Rose, White Musk, Traditional)</span><span>38%</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:38%"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-meta"><span>Oud &amp; Aged Agarwood</span><span>25%</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:25%"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-meta"><span>Home Incense (Bakhoor &amp; Gold Burners)</span><span>25%</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:25%"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-meta"><span>Fine Perfume Sprays</span><span>12%</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:12%"></div></div>
+        </div>
+      </div>
+      <div class="dash-box">
+        <h3>About This Web Store</h3>
+        <ul class="pillar-list">
+          <li><strong>Browse First, Checkout Fast:</strong> Explore every fragrance freely; enter delivery details only when ready to order.</li>
+          <li><strong>Dual Checkout:</strong> Instant UPI / Card / NetBanking via Razorpay or Cash on Delivery across India.</li>
+          <li><strong>Direct Concierge:</strong> Live WhatsApp consultation (+91 98451 91351) for custom gift boxes &amp; wedding hampers.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. INTERACTIVE SCENT SUGGESTION SECTION -->
+  <section class="sug-section" id="suggestions">
+    <div class="rv">
+      <h2>Personal Scent Suggestions</h2>
+      <p class="lead">Select your occasion, preferred aroma mood, and longevity—our fragrance matcher recommends the right Haneef blend.</p>
+    </div>
+    <div class="sug-box rv">
+      <div class="sug-controls">
+        <div class="sug-field">
+          <label for="sugOccasion">Occasion</label>
+          <select id="sugOccasion">
+            <option value="daily">Daily Wear &amp; Office</option>
+            <option value="evening">Evening, Weddings &amp; Majlis</option>
+            <option value="home">Home Ambiance &amp; Guests</option>
+            <option value="gift">Gifting Someone Special</option>
+          </select>
+        </div>
+        <div class="sug-field">
+          <label for="sugMood">Scent Mood</label>
+          <select id="sugMood">
+            <option value="woody">Deep, Woody &amp; Smoky (Oud)</option>
+            <option value="floral">Soft, Floral &amp; Romantic (Rose)</option>
+            <option value="clean">Clean, Fresh &amp; Gentle (Musk)</option>
+            <option value="warm">Sweet, Warm &amp; Spicy (Amber/Honey)</option>
+          </select>
+        </div>
+        <div class="sug-field">
+          <label for="sugFormat">Preferred Format</label>
+          <select id="sugFormat">
+            <option value="any">Any Format</option>
+            <option value="oil">Concentrated Attar Oil</option>
+            <option value="spray">Ready-to-Wear Spray</option>
+            <option value="incense">Bakhoor &amp; Wood Chips</option>
+          </select>
+        </div>
+      </div>
+      <div class="sug-results" id="sugResults"></div>
+    </div>
+  </section>
+
+  <!-- 3. COLLECTIONS -->
+  <section id="collections">
+    <div class="rv">
+      <h2>Our Collections</h2>
+      <p class="lead">Select bottle size, filter by category, add to bag, or pay directly.</p>
+      <div class="toolbar">
+        <div class="tabs" id="catTabs">
+          <button type="button" class="tab active" data-cat="all">All Scents</button>
+          <button type="button" class="tab" data-cat="attar">Attars</button>
+          <button type="button" class="tab" data-cat="oud">Oud &amp; Agarwood</button>
+          <button type="button" class="tab" data-cat="bakhoor">Bakhoor &amp; Burners</button>
+          <button type="button" class="tab" data-cat="spray">Perfume Sprays</button>
+        </div>
+        <fieldset class="paymethod"><legend>Payment method</legend>
+          <label><input type="radio" name="pm" value="online" checked> Pay online <small>UPI, cards, net banking</small></label>
+          <label><input type="radio" name="pm" value="cod"> Cash on delivery</label>
+        </fieldset>
+      </div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section id="why">
+    <div class="rv"><h2>Why choose us</h2><p class="lead">Simple things we care about.</p></div>
+    <div class="feat">
+      <div class="f rv"><h3>Natural ingredients</h3><p>Oud, amber, honey and spice, blended with care.</p></div>
+      <div class="f rv"><h3>Gift ready</h3><p>Tell us the occasion and we will suggest the right scent.</p></div>
+      <div class="f rv"><h3>Order in minutes</h3><p>Pay online in seconds or place a Cash on Delivery order.</p></div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="rv">
+      <h2>Order or ask us anything</h2>
+      <a class="num" href="tel:+919845191351">9845191351</a>
+      <div class="actions">
+        <a class="btn" href="tel:+919845191351">Call us</a>
+        <a class="btn ghost" href="https://wa.me/919845191351">Message on WhatsApp</a>
+        <a class="btn ghost" href="about.html">Read Our Story</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>&copy; Haneef Perfumes &middot; Artisanal Attars, Oud &amp; Bakhoor</footer>
+
+<a class="fab" href="https://wa.me/919845191351" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.05-1.3A10 10 0 1 0 12 2zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .6l-.4.6c-.2.2-.3.4-.1.7.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.8-.1 1.4z"/></svg>
+</a>
+
+<script src="shared.js"></script>
+<script src="https://checkout.razorpay.com/v1/checkout.js" defer></script>
+<script>
+var PHONE = '919845191351';
+var C = window.HP || {};
+
+function esc(s){
+  return String(s == null ? '' : s).replace(/[&<>"']/g, function(ch){
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
+  });
+}
+function money(n){ return '\u20B9' + Number(n).toLocaleString('en-IN'); }
+
+/* Welcome bar (works both for guests and logged-in customers) */
+var wl = document.getElementById('welcome');
+var welcomeLinks = '<span><a href="about.html">About Us</a> &middot; <a href="#suggestions">Scent Matcher</a></span>';
+if (C && C.name) {
+  wl.innerHTML = '<span>Welcome back, <strong>' + esc(C.name) + '</strong> (' + esc(C.phone) + ') &middot; <a href="login.html">Edit delivery details</a></span>' + welcomeLinks;
+} else {
+  wl.innerHTML = '<span>Browsing as Guest &middot; <a href="login.html">Add delivery details</a> for 1-click checkout</span>' + welcomeLinks;
+}
+
+function ensureCustomer(){
+  if (C && C.name && C.phone && C.address) return true;
+  if (confirm('Please enter your name, phone number, and delivery address first. Go to delivery details now?')) {
+    location.href = 'login.html?next=index.html';
+  }
+  return false;
+}
+
+var method = 'online', labels = [];
+document.querySelectorAll('input[name=pm]').forEach(function(r){
+  r.onchange = function(){ method = r.value; labels.forEach(function(l){ l(); }); };
+});
+
+/* Favourites & Bag State */
+var favs = [], cart = [], catalog = {}, favUpd = {};
+try { favs = JSON.parse(localStorage.getItem('hp_favs')) || []; } catch (e) {}
+try { cart = JSON.parse(localStorage.getItem('hp_cart')) || []; } catch (e) {}
+if (!Array.isArray(favs)) favs = [];
+if (!Array.isArray(cart)) cart = [];
+/* drop any damaged bag rows so a bad saved value can never break the page */
+cart = cart.filter(function(i){
+  return i && typeof i.name === 'string' && typeof i.size === 'string' && isFinite(i.price) && isFinite(i.qty) && i.qty >= 1;
+});
+
+var favPanel = document.getElementById('favpanel');
+var cartPanel = document.getElementById('cartpanel');
+document.getElementById('favbtn').onclick = function(){ favPanel.classList.toggle('open'); cartPanel.classList.remove('open'); };
+document.getElementById('favclose').onclick = function(){ favPanel.classList.remove('open'); };
+document.getElementById('cartbtn').onclick = function(){ cartPanel.classList.toggle('open'); favPanel.classList.remove('open'); };
+document.getElementById('cartclose').onclick = function(){ cartPanel.classList.remove('open'); };
+document.addEventListener('keydown', function(e){
+  if (e.key === 'Escape') { favPanel.classList.remove('open'); cartPanel.classList.remove('open'); }
+});
+
+function syncDashboardCounts(){
+  document.getElementById('favcount').textContent = favs.length;
+  var totalQty = cart.reduce(function(s, item){ return s + item.qty; }, 0);
+  document.getElementById('cartcount').textContent = totalQty;
+  document.getElementById('statFavs').textContent = favs.length;
+  document.getElementById('statBag').textContent = totalQty;
+}
+
+function renderFavs(){
+  syncDashboardCounts();
+  var box = document.getElementById('favlist'); box.innerHTML = '';
+  if (!favs.length) { box.innerHTML = '<p class="empty">No favourites yet. Tap "Add to favourites" on any scent to save it here.</p>'; return; }
+  favs.forEach(function(id){
+    var p = catalog[id]; if (!p) return;
+    var row = document.createElement('div'); row.className = 'drow';
+    row.innerHTML = '<span><strong>' + esc(p.name) + '</strong><br><small>From ' + money(p.price) + '</small></span>';
+    var rm = document.createElement('button'); rm.type = 'button'; rm.textContent = 'Remove';
+    rm.onclick = function(){ toggleFav(id); };
+    row.appendChild(rm); box.appendChild(row);
+  });
+}
+
+function toggleFav(id){
+  var i = favs.indexOf(id);
+  if (i > -1) favs.splice(i, 1); else favs.push(id);
+  try { localStorage.setItem('hp_favs', JSON.stringify(favs)); } catch (e) {}
+  if (favUpd[id]) favUpd[id]();
+  renderFavs();
+}
+
+function saveCart(){
+  try { localStorage.setItem('hp_cart', JSON.stringify(cart)); } catch (e) {}
+  renderCart();
+}
+
+function addToCart(product, sizeLabel, unitPrice, qty){
+  var key = product.id + ':' + sizeLabel;
+  var existing = cart.find(function(x){ return x.key === key; });
+  if (existing) existing.qty = Math.min(99, existing.qty + qty);
+  else cart.push({ key: key, id: product.id, name: product.name, size: sizeLabel, price: unitPrice, qty: qty });
+  saveCart();
+  cartPanel.classList.add('open');
+  favPanel.classList.remove('open');
+}
+
+function renderCart(){
+  syncDashboardCounts();
+  var box = document.getElementById('cartlist'), foot = document.getElementById('cartfoot');
+  box.innerHTML = ''; foot.innerHTML = '';
+  if (!cart.length) {
+    box.innerHTML = '<p class="empty">Your shopping bag is empty. Add attars, oud, or bakhoor to checkout together.</p>';
+    return;
+  }
+  var grandTotal = 0;
+  cart.forEach(function(item, idx){
+    grandTotal += item.price * item.qty;
+    var row = document.createElement('div'); row.className = 'drow';
+    row.innerHTML = '<span><strong>' + esc(item.name) + '</strong> (' + esc(item.size) + ')<br><small>' + money(item.price) + ' &times; ' + item.qty + ' = ' + money(item.price * item.qty) + '</small></span>';
+    var rm = document.createElement('button'); rm.type = 'button'; rm.textContent = 'Remove';
+    rm.onclick = function(){ cart.splice(idx, 1); saveCart(); };
+    row.appendChild(rm); box.appendChild(row);
+  });
+  foot.innerHTML = '<div style="display:flex;justify-content:space-between;font-size:18px;font-weight:600;color:var(--gold2)"><span>Total</span><span>' + money(grandTotal) + '</span></div>' +
+                   '<button type="button" class="btn" id="bagCheckoutBtn">Checkout Bag (' + money(grandTotal) + ')</button>';
+  document.getElementById('bagCheckoutBtn').onclick = function(){
+    if (!ensureCustomer()) return;
+    var summary = cart.map(function(i){ return i.name + ' (' + i.size + ') x' + i.qty; }).join(', ');
+    var waText = 'Hello Haneef Perfumes, I would like to order:\n' + summary +
+                 '\nTotal: ' + money(grandTotal) +
+                 '\nPayment: ' + (method === 'cod' ? 'Cash on Delivery' : 'Online') +
+                 '\nName: ' + C.name + '\nPhone: ' + C.phone + '\nAddress: ' + C.address;
+    window.open('https://wa.me/' + PHONE + '?text=' + encodeURIComponent(waText), '_blank', 'noopener');
+  };
+}
+
+var allProducts = [];
+
+function renderGrid(list){
+  var grid = document.getElementById('grid');
+  grid.innerHTML = '';
+  labels = [];
+  if (!list.length) { grid.innerHTML = '<p class="empty">No products found.</p>'; return; }
+  list.forEach(function(p){
+    var sizes = p.sizes || [['Standard', 1]];
+    var activeSizeIdx = 0;
+    var qty = 1;
+
+    var d = document.createElement('div');
+    d.className = 'cat rv in';
+    d.innerHTML =
+      '<div class="thumb">' +
+        '<span class="badge-cat">' + esc(p.category || 'fragrance') + '</span>' +
+        '<svg class="ph" aria-hidden="true"><use href="#bottle"/></svg>' +
+        '<img src="' + esc(p.img) + '" alt="' + esc(p.name) + '" loading="lazy" onerror="this.remove()">' +
+      '</div>' +
+      '<h3>' + esc(p.name) + '</h3>' +
+      '<div class="notes">' + esc(p.notes || 'Artisanal Blend') + '</div>' +
+      '<p>' + esc(p.desc) + '</p>' +
+      '<div class="variants">' + sizes.map(function(s, i){
+        return '<button type="button" class="vpill' + (i === 0 ? ' active' : '') + '" data-i="' + i + '">' + esc(s[0]) + '</button>';
+      }).join('') + '</div>' +
+      '<div class="price"></div>' +
+      '<div class="qty"><button type="button" aria-label="Decrease quantity">\u2212</button>' +
+      '<span aria-live="polite">1</span>' +
+      '<button type="button" aria-label="Increase quantity">+</button></div>' +
+      '<button type="button" class="fav" aria-pressed="false"></button>' +
+      '<div class="card-btns">' +
+        '<button type="button" class="btn ghost addbag">+ Bag</button>' +
+        '<button type="button" class="btn paynow"></button>' +
+      '</div>';
+
+    var priceEl = d.querySelector('.price');
+    var b = d.querySelectorAll('.qty button'), n = d.querySelector('.qty span');
+    var pay = d.querySelector('.paynow'), addBag = d.querySelector('.addbag');
+    var vpills = d.querySelectorAll('.vpill');
+
+    function currentUnitPrice(){ return Math.round(p.price * sizes[activeSizeIdx][1]); }
+    function label(){
+      var unit = currentUnitPrice();
+      priceEl.textContent = money(unit) + ' (' + sizes[activeSizeIdx][0] + ')';
+      n.textContent = qty;
+      pay.textContent = (method === 'cod' ? 'Order ' : 'Pay ') + money(unit * qty);
+    }
+    function reset(){ pay.disabled = false; label(); }
+
+    vpills.forEach(function(vp){
+      vp.onclick = function(){
+        vpills.forEach(function(x){ x.classList.remove('active'); });
+        vp.classList.add('active');
+        activeSizeIdx = Number(vp.getAttribute('data-i'));
+        label();
+      };
+    });
+
+    var fb = d.querySelector('.fav');
+    function fstate(){
+      var on = favs.indexOf(p.id) > -1;
+      fb.setAttribute('aria-pressed', on ? 'true' : 'false');
+      fb.textContent = on ? '\u2665 In favourites' : '\u2661 Add to favourites';
+    }
+    favUpd[p.id] = fstate; fstate();
+    fb.onclick = function(){ toggleFav(p.id); };
+
+    labels.push(label); label();
+    b[0].onclick = function(){ if (qty > 1)  { qty--; label(); } };
+    b[1].onclick = function(){ if (qty < 99) { qty++; label(); } };
+
+    addBag.onclick = function(){
+      addToCart(p, sizes[activeSizeIdx][0], currentUnitPrice(), qty);
+    };
+
+    pay.onclick = function(){
+      if (!ensureCustomer()) return;
+      pay.disabled = true; pay.textContent = 'Please wait...';
+      fetch('/api/create-order', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ productId: p.id, qty: qty, size: sizes[activeSizeIdx][0], customer: C, method: method })
+      })
+      .then(function(r){ return r.json().then(function(j){ if (!r.ok) throw new Error(j.error || 'Error'); return j; }); })
+      .then(function(o){
+        if (o.cod) { pay.textContent = 'Order placed \u2713'; setTimeout(reset, 4000); return; }
+        if (typeof Razorpay === 'undefined') throw new Error('The payment window could not load. Check your internet connection and try again.');
+        new Razorpay({
+          key: o.key, amount: o.amount, currency: 'INR', order_id: o.orderId,
+          name: 'Haneef Perfumes', description: p.name + ' (' + sizes[activeSizeIdx][0] + ') x ' + qty,
+          prefill: { name: C.name, contact: C.phone }, theme: { color: '#d9a93f' },
+          handler: function(resp){
+            fetch('/api/verify', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(resp) })
+            .then(function(r){ return r.json(); })
+            .then(function(v){ pay.textContent = v.ok ? 'Payment received \u2713' : 'Could not confirm payment'; })
+            .catch(function(){ pay.textContent = 'Payment received, confirming...'; })   /* the webhook will still confirm it */
+            .then(function(){ setTimeout(reset, 4000); });
+          },
+          modal: { ondismiss: reset }
+        }).open();
+      })
+      .catch(function(e){
+        alert(e instanceof TypeError ? 'The shop server is not running. Start it with npm start and open http://localhost:3000' : e.message);
+        reset();
+      });
+    };
+    grid.appendChild(d);
+  });
+}
+
+/* Category Tab Filtering */
+document.querySelectorAll('#catTabs .tab').forEach(function(tab){
+  tab.onclick = function(){
+    document.querySelectorAll('#catTabs .tab').forEach(function(t){ t.classList.remove('active'); });
+    tab.classList.add('active');
+    var cat = tab.getAttribute('data-cat');
+    renderGrid(cat === 'all' ? allProducts : allProducts.filter(function(p){ return (p.category || 'attar') === cat; }));
+  };
+});
+
+/* Scent Suggestion Engine (matches products by id, so renaming a product never breaks it) */
+var REC = {
+  oud:      { id: 2, tag: 'Signature Woody Match',  reason: 'Rich aged agarwood resin ideal for deep projection and timeless character.' },
+  rose:     { id: 5, tag: 'Classic Floral Match',   reason: 'Velvety Damask rose oil that stays gentle and uplifting throughout the day.' },
+  musk:     { id: 6, tag: 'Clean Skin Scent',       reason: 'Pure, crisp white musk\u2014effortless for daily wear, office, and prayer.' },
+  warm:     { id: 4, tag: 'Warm & Spiced Blend',    reason: 'Balanced honey, amber, and warm spice notes with easy spray application.' },
+  bakhoor:  { id: 3, tag: 'Best for Home & Majlis', reason: 'Slow-burning aromatic wood chips that fill living spaces with welcoming warmth.' },
+  burner:   { id: 8, tag: 'Essential Pairing',      reason: 'Gold-finish mabkhara crafted specifically for safe, even bakhoor diffusion.' },
+  gift:     { id: 1, tag: 'Luxury Gift Pairing',    reason: 'Traditional concentrated attar oil presented as an authentic artisanal keepsake.' },
+  chips:    { id: 7, tag: 'Evening Highlight',      reason: 'Burn natural agarwood chips before guests arrive for a royal fragrance trail.' },
+  daily:    { id: 1, tag: 'Everyday Companion',     reason: 'A single drop on pulse points lasts 8\u201312 hours without alcohol harshness.' },
+  oilPick:  { id: 1, tag: 'Concentrated Attar Oil', reason: 'Pure alcohol-free attar oil that wears close to the skin and develops through the day.' },
+  sprayPick:{ id: 4, tag: 'Ready-to-Wear Spray',    reason: 'Fine perfume spray for quick, even application with no fuss.' }
+};
+
+function updateSuggestions(){
+  var occ = document.getElementById('sugOccasion').value;
+  var mood = document.getElementById('sugMood').value;
+  var fmt = document.getElementById('sugFormat').value;
+  var home = (occ === 'home' || fmt === 'incense');
+
+  var recs = [];
+  if (home) recs.push(REC.bakhoor);
+  if (fmt === 'oil') recs.push(REC.oilPick);
+  if (fmt === 'spray') recs.push(REC.sprayPick);
+  recs.push({ woody: REC.oud, floral: REC.rose, clean: REC.musk, warm: REC.warm }[mood]);
+  if (home) recs.push(REC.burner);
+  else if (occ === 'gift') recs.push(REC.gift);
+  else if (occ === 'evening') recs.push(REC.chips);
+  else recs.push(REC.daily);
+
+  /* de-duplicate by product and keep only products that exist in the loaded catalog */
+  var seen = {}, finalRecs = [];
+  recs.forEach(function(r){
+    if (r && !seen[r.id] && catalog[r.id] && finalRecs.length < 3) { seen[r.id] = true; finalRecs.push({ tag: r.tag, prod: catalog[r.id], reason: r.reason }); }
+  });
+
+  var box = document.getElementById('sugResults');
+  box.innerHTML = finalRecs.map(function(item){
+    return '<div class="sug-card">' +
+      '<span class="sug-tag">' + esc(item.tag) + '</span>' +
+      '<h4>' + esc(item.prod.name) + ' &middot; ' + money(item.prod.price) + '</h4>' +
+      '<p>' + esc(item.reason) + '</p>' +
+      '<button type="button" class="btn sm sug-add" data-id="' + item.prod.id + '">Add to Shopping Bag</button>' +
+    '</div>';
+  }).join('');
+
+  box.querySelectorAll('.sug-add').forEach(function(btn){
+    btn.onclick = function(){
+      var p = catalog[Number(btn.getAttribute('data-id'))];
+      if (!p) return;
+      var first = (p.sizes && p.sizes[0]) || ['Standard', 1];
+      addToCart(p, first[0], Math.round(p.price * first[1]), 1);
+    };
+  });
+}
+['sugOccasion','sugMood','sugFormat'].forEach(function(id){
+  document.getElementById(id).onchange = updateSuggestions;
+});
+
+function initStore(list){
+  allProducts = list;
+  catalog = {};
+  list.forEach(function(p){ catalog[p.id] = p; });
+  document.getElementById('statProducts').textContent = list.length;
+  if (list.length) document.getElementById('statMinPrice').textContent = money(Math.min.apply(null, list.map(function(x){ return x.price; })));
+  renderGrid(list);
+  renderFavs();
+  renderCart();
+  updateSuggestions();
+}
+
+/* products.json is the single product list (the server reads the same file for prices) */
+fetch('products.json')
+  .then(function(r){ if (!r.ok) throw new Error('products'); return r.json(); })
+  .then(initStore)
+  .catch(function(){
+    initStore([]);
+    document.getElementById('grid').innerHTML = '<p class="empty">Could not load the products. Please refresh the page.</p>';
+  });
+
+/* scrolling marquee text: 4 copies so it stays full-width on very wide screens while the -50% loop stays seamless */
+var items = ['Attars','Oud','Bakhoor','Perfume sprays','Agarwood','Amber'];
+var row = '';
+items.forEach(function(t){ row += '<span>' + t + ' \u2726</span>'; });
+document.getElementById('track').innerHTML = row + row + row + row;
+
+/* rotating word in hero */
+var words = ['Attars','Oud','Bakhoor','Perfume sprays'], wi = 0, w = document.getElementById('word');
+setInterval(function(){
+  w.classList.add('out');
+  setTimeout(function(){ wi = (wi + 1) % words.length; w.textContent = words[wi]; w.classList.remove('out'); }, 350);
+}, 2200);
+
+/* sticky nav style */
+var nav = document.getElementById('nav');
+function onScroll(){ nav.classList.toggle('scrolled', window.scrollY > 20); }
+window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+/* reveal on scroll */
+var els = document.querySelectorAll('.rv');
+if ('IntersectionObserver' in window) {
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){ if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+  }, { threshold: 0.12 });
+  els.forEach(function(el, i){ el.style.transitionDelay = (i % 4) * 80 + 'ms'; io.observe(el); });
+} else { els.forEach(function(el){ el.classList.add('in'); }); }
+</script>
+</body>
+</html>

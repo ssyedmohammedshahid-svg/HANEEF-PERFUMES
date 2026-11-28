@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#d9a93f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="logo.jpg">
+<link rel="icon" href="logo.jpg">
+<title>Delivery Details – Haneef Perfumes</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Figtree:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;color:var(--ink);font:400 16px/1.6 Figtree,system-ui,sans-serif;
+background:radial-gradient(800px 500px at 80% 0%,rgba(217,169,63,.16),transparent 60%),radial-gradient(600px 500px at 0% 100%,rgba(217,169,63,.08),transparent 60%),var(--bg)}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:14px clamp(16px,5vw,48px);border-bottom:1px solid var(--line);background:rgba(11,9,7,.85)}
+.wrap{flex:1;display:grid;place-items:center;padding:24px 16px}
+.card{width:min(100%,460px);background:rgba(21,17,12,.88);border:1px solid var(--line);border-radius:14px;padding:30px 26px;box-shadow:0 20px 60px rgba(0,0,0,.55);animation:up .7s both}
+@keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.logo{position:relative;width:100px;height:100px;margin:0 auto 16px}
+.logo::before{content:"";position:absolute;inset:-5px;border-radius:50%;background:conic-gradient(from 0deg,var(--gold2),transparent 30%,var(--gold),transparent 70%,var(--gold2));animation:spin 10s linear infinite}
+.logo img{position:relative;width:100%;height:100%;border-radius:50%;display:block;object-fit:cover}
+@keyframes spin{to{transform:rotate(360deg)}}
+h1{font:500 34px/1.1 'Cormorant Garamond',Georgia,serif;color:var(--gold2);text-align:center;margin:0 0 4px}
+.sub{text-align:center;color:var(--muted);margin:0 0 22px;font-size:15px}
+form{display:grid;gap:14px}
+label{display:grid;gap:6px;font-size:14px;color:var(--muted)}
+input,textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px 14px;width:100%}
+input:focus,textarea:focus{outline:none;border-color:var(--gold)}
+textarea{min-height:84px;resize:vertical}
+.err{color:#ff9a8b;font-size:14px;margin:0;min-height:1.2em}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div style="display:flex;align-items:center;gap:12px">
+    <button type="button" class="sb-toggle" aria-label="Open pages sidebar">&#9776; Pages</button>
+    <a class="brand" href="index.html">Haneef Perfumes</a>
+  </div>
+  <a class="btn ghost" href="index.html" style="padding:8px 16px;font-size:14px">Browse Store</a>
+</header>
+
+<main class="wrap">
+  <div class="card">
+    <div class="logo"><img src="logo.jpg" alt="Haneef Perfumes logo"></div>
+    <h1>Delivery Details</h1>
+    <p class="sub">Save your contact &amp; shipping address for fast checkout</p>
+
+    <form id="loginForm" novalidate>
+      <label>Full name
+        <input name="name" required autocomplete="name">
+      </label>
+      <label>Phone number
+        <input name="phone" type="tel" required inputmode="tel" autocomplete="tel">
+      </label>
+      <label>Alternative phone number
+        <input name="alt" type="tel" inputmode="tel" placeholder="Optional">
+      </label>
+      <label>Address
+        <textarea name="address" required autocomplete="street-address" placeholder="House no, street, area, city, pincode"></textarea>
+      </label>
+      <p class="err" id="err" role="alert"></p>
+      <button class="btn" type="submit">Save &amp; Continue to Shop</button>
+      <a class="btn ghost" href="index.html">Skip &amp; Browse as Guest</a>
+    </form>
+  </div>
+</main>
+
+<script src="shared.js"></script>
+<script>
+var form = document.getElementById('loginForm');
+try {
+  var s = JSON.parse(localStorage.getItem('hp_customer'));
+  if (s) ['name','phone','alt','address'].forEach(function(k){ if (s[k]) form.elements[k].value = s[k]; });
+} catch (e) {}
+
+form.addEventListener('submit', function(e){
+  e.preventDefault();
+  var f = form.elements, err = document.getElementById('err');
+  var c = { name: f['name'].value.trim(), phone: f['phone'].value.trim(), alt: f['alt'].value.trim(), address: f['address'].value.trim() };
+  function digits(s){ return s.replace(/[^0-9]/g, '').length; }
+  var msg = '';
+  if (c.name.length < 2) msg = 'Please enter your name.';
+  else if (digits(c.phone) < 10 || digits(c.phone) > 15) msg = 'Please enter a valid phone number (at least 10 digits).';
+  else if (c.alt && (digits(c.alt) < 10 || digits(c.alt) > 15)) msg = 'The alternative phone number is not valid. Fix it or leave it empty.';
+  else if (c.address.length < 5) msg = 'Please enter your full address.';
+  err.textContent = msg;
+  if (msg) return;
+  var data = JSON.stringify(c);
+  try { localStorage.setItem('hp_customer', data); } catch (x) {}
+  location.href = 'index.html#c=' + encodeURIComponent(data);
+});
+</script>
+</body>
+</html>
