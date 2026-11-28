@@ -76,7 +76,7 @@
     <div class="sb-links">
       <button type="button" id="sbInstallBtn">📲 Add Icon to Home Screen</button>
       <a href="https://wa.me/919845191351" target="_blank" rel="noopener">💬 Chat on WhatsApp</a>
-      <a href="tel:+919845191351">📞 Call +91 98451 91351</a>
+      <a href="tel:+919845191351">📞 Call +91 90199 41695</a>
     </div>
 
     <div class="sb-foot">
